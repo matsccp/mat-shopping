@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MAT Shopping</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap');
+
+  :root {
+    --green: #7BC67E;
+    --green-dark: #5A9E5D;
+    --green-light: #A8D8AA;
+    --yellow: #FFE066;
+    --yellow-dark: #E6C84B;
+    --brown: #8B5E3C;
+    --brown-light: #C4956A;
+    --cream: #FFF8E7;
+    --blue: #A8D8EA;
+    --blue-dark: #6DB8D4;
+    --pink: #FFB7C5;
+    --pink-dark: #E8899A;
+    --white: #FFFFFF;
+    --text-dark: #4A3728;
+    --shadow: #C4956A44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #B5E2B8;
+    background-image:
+      radial-gradient(circle at 20% 20%, #C8EAC8 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, #A8D8AA 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ---- GROUND PATTERN ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: repeating-linear-gradient(
+      90deg,
+      #6BAF6E 0px, #6BAF6E 32px,
+      #7BC67E 32px, #7BC67E 64px
+    );
+    z-index: 0;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    width: 100%;
+    padding: 20px 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .shop-sign {
+    background: var(--yellow);
+    border: 4px solid var(--brown);
+    border-radius: 16px;
+    padding: 14px 28px 10px;
+    text-align: center;
+    box-shadow: 0 6px 0 var(--yellow-dark), 0 8px 0 var(--brown), 4px 10px 0 var(--shadow);
+    position: relative;
+    margin-top: 10px;
+    animation: signBob 3s ease-in-out infinite;
+  }
+
+  @keyframes signBob {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+
+  .shop-sign::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 16px;
+    background: var(--brown);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .shop-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: var(--brown);
+    letter-spacing: 1px;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 var(--yellow-dark);
+  }
+
+  .shop-subtitle {
+    font-size: 11px;
+    color: var(--brown-light);
+    margin-top: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ---- LEAVES DECO ---- */
+  .leaf { position: fixed; font-size: 24px; opacity: 0.7; animation: floatLeaf linear infinite; pointer-events: none; z-index: 1; }
+  .leaf:nth-child(1) { left: 5%; animation-duration: 12s; animation-delay: 0s; }
+  .leaf:nth-child(2) { left: 85%; animation-duration: 15s; animation-delay: -4s; }
+  .leaf:nth-child(3) { left: 50%; animation-duration: 10s; animation-delay: -8s; }
+  .leaf:nth-child(4) { left: 30%; animation-duration: 14s; animation-delay: -2s; }
+
+  @keyframes floatLeaf {
+    0% { top: -40px; transform: rotate(0deg) translateX(0); opacity: 0.7; }
+    100% { top: 110vh; transform: rotate(360deg) translateX(40px); opacity: 0; }
+  }
+
+  /* ---- MAIN CONTENT ---- */
+  .main {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 16px 140px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* ---- DIALOG BOX ---- */
+  .dialog-box {
+    background: var(--cream);
+    border: 4px solid var(--brown);
+    border-radius: 12px;
+    padding: 16px 18px;
+    width: 100%;
+    box-shadow: 0 4px 0 var(--brown), 4px 6px 0 var(--shadow);
+    position: relative;
+    animation: fadeSlideIn 0.5s ease both;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dialog-box::before {
+    content: '🦝';
+    position: absolute;
+    top: -24px; left: 16px;
+    font-size: 28px;
+    filter: drop-shadow(2px 2px 0 var(--brown-light));
+  }
+
+  .dialog-text {
+    font-size: 13px;
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-weight: 700;
+  }
+
+  .dialog-text span {
+    color: var(--green-dark);
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 10px; height: 12px;
+    background: var(--brown);
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ---- PRODUCT CARD ---- */
+  .product-card {
+    background: var(--white);
+    border: 4px solid var(--brown);
+    border-radius: 16px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 6px 0 var(--brown-light), 4px 8px 0 var(--shadow);
+    animation: fadeSlideIn 0.5s 0.2s ease both;
+  }
+
+  .product-banner {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--pink) 100%);
+    padding: 28px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 10px,
+      rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px
+    );
+  }
+
+  .gift-icon {
+    font-size: 72px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    animation: giftPulse 2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes giftPulse {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.08) rotate(3deg); }
+  }
+
+  .product-stars {
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 2px;
+  }
+
+  .product-info {
+    padding: 16px 18px;
+    border-top: 3px dashed var(--brown-light);
+  }
+
+  .product-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--brown);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: #7A6055;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price-badge {
+    background: var(--yellow);
+    border: 3px solid var(--brown);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--brown);
+    box-shadow: 2px 3px 0 var(--yellow-dark);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stock-badge {
+    background: var(--pink);
+    border: 2px solid var(--pink-dark);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brown);
+  }
+
+  /* ---- BUY BUTTON ---- */
+  .buy-btn {
+    width: 100%;
+    background: var(--green);
+    border: 4px solid var(--green-dark);
+    border-radius: 12px;
+    padding: 18px 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--white);
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 6px 0 var(--green-dark), 0 8px 0 #3D7A40, 4px 10px 0 var(--shadow);
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-shadow: 2px 2px 0 var(--green-dark);
+    letter-spacing: 1px;
+    line-height: 1.6;
+    animation: fadeSlideIn 0.5s 0.4s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .buy-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--green-dark), 0 4px 0 #3D7A40;
+  }
+
+  .buy-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2.5s ease infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  /* ---- CONFIRM SCREEN ---- */
+  .confirm-screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .confirm-screen.active {
+    display: flex;
+    animation: fadeSlideIn 0.4s ease both;
+  }
+
+  .confirm-card {
+    background: var(--cream);
+    border: 4px solid var(--brown);
+    border-radius: 16px;
+    padding: 24px 20px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 6px 0 var(--brown-light), 4px 8px 0 var(--shadow);
+  }
+
+  .confirm-emoji { font-size: 60px; animation: bounce 0.6s ease; }
+
+  @keyframes bounce {
+    0% { transform: scale(0) rotate(-10deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .confirm-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--brown);
+    margin: 14px 0 8px;
+    line-height: 1.7;
+  }
+
+  .confirm-msg {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  .confirm-msg span { color: var(--green-dark); }
+
+  .separator {
+    border: none;
+    border-top: 3px dashed var(--brown-light);
+    margin: 14px 0;
+  }
+
+  .delivery-info {
+    background: var(--blue);
+    border: 3px solid var(--blue-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .delivery-info-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .confirm-receipt-btn {
+    width: 100%;
+    background: var(--yellow);
+    border: 4px solid var(--yellow-dark);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--brown);
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 5px 0 var(--yellow-dark), 4px 8px 0 var(--shadow);
+    transition: transform 0.1s, box-shadow 0.1s;
+    line-height: 1.6;
+  }
+
+  .confirm-receipt-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--yellow-dark);
+  }
+
+  /* ---- FINAL SCREEN ---- */
+  .final-screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .final-screen.active {
+    display: flex;
+    animation: fadeSlideIn 0.4s ease both;
+  }
+
+  .final-card {
+    background: var(--white);
+    border: 4px solid var(--brown);
+    border-radius: 16px;
+    padding: 28px 20px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 6px 0 var(--brown-light), 4px 8px 0 var(--shadow);
+  }
+
+  .stars-explosion {
+    font-size: 32px;
+    animation: spinIn 0.8s ease both;
+    letter-spacing: 6px;
+  }
+
+  @keyframes spinIn {
+    from { transform: scale(0) rotate(-180deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .final-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--brown);
+    line-height: 1.8;
+    margin: 14px 0 10px;
+  }
+
+  .final-msg {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.8;
+  }
+
+  .final-msg span { color: var(--pink-dark); }
+
+  .confetti-row {
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+    animation: confettiDance 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes confettiDance {
+    from { letter-spacing: 4px; }
+    to { letter-spacing: 8px; }
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--green-dark);
+    opacity: 0.7;
+    padding: 8px;
+    position: relative;
+    z-index: 10;
+    margin-top: -100px;
+  }
+
+  /* ---- PIXEL GRASS DECO ---- */
+  .grass-row {
+    position: fixed;
+    bottom: 112px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .grass-tuft { font-size: 20px; animation: grassSway 2s ease-in-out infinite alternate; }
+  .grass-tuft:nth-child(even) { animation-direction: alternate-reverse; }
+
+  @keyframes grassSway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating leaves -->
+<div class="leaf">🍃</div>
+<div class="leaf">🍂</div>
+<div class="leaf">🌿</div>
+<div class="leaf">🍃</div>
+
+<!-- Grass decoration -->
+<div class="grass-row">
+  <div class="grass-tuft">🌱</div>
+  <div class="grass-tuft">🌿</div>
+  <div class="grass-tuft">🌱</div>
+  <div class="grass-tuft">🌿</div>
+  <div class="grass-tuft">🌱</div>
+  <div class="grass-tuft">🌿</div>
+  <div class="grass-tuft">🌱</div>
+  <div class="grass-tuft">🌿</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="shop-sign">
+    <div class="shop-title">MAT<br>SHOPPING</div>
+    <div class="shop-subtitle">✦ Loja Especial ✦</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SHOP SCREEN -->
+  <div id="shopScreen" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;">
+
+    <div class="dialog-box">
+      <p class="dialog-text">
+        Bem-vinda ao <span>MAT Shopping</span>, <span>Raissa</span>!
+        Hoje temos algo muito especial reservado só pra você. Dá uma olhada! ✨
+        <span class="cursor-blink"></span>
+      </p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-banner">
+        <div class="gift-icon">🎁</div>
+        <div class="product-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Presente Especial<br>Edição Limitada</div>
+        <div class="product-desc">
+          Um item raríssimo, escolhido com muito carinho e pensado especialmente em você. Disponível por tempo limitado!
+        </div>
+        <div class="product-price-row">
+          <div class="price-badge">✨ FREE!</div>
+          <div class="stock-badge">📦 1 unid.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="buy-btn" onclick="handleBuy()">
+      🛒 ADQUIRIR<br>PRESENTE
+    </button>
+
+  </div>
+
+  <!-- CONFIRM SCREEN -->
+  <div class="confirm-screen" id="confirmScreen">
+    <div class="confirm-card">
+      <div class="confirm-emoji">👑</div>
+      <div class="confirm-title">PEDIDO<br>CONFIRMADO!</div>
+      <div class="confirm-msg">
+        Seu <span>Presente Especial Edição Limitada</span> está sendo preparado com muito cuidado!
+      </div>
+      <hr class="separator">
+      <div class="delivery-info">
+        <span style="font-size:28px;">🚲</span>
+        <div class="delivery-info-text">
+          Entrega: <strong>Pessoalmente</strong><br>
+          Entregador: alguém que<br>se importa muito com você 🌸
+        </div>
+      </div>
+    </div>
+    <button class="confirm-receipt-btn" onclick="handleReceipt()">
+      ✉️ CONFIRMAR<br>RECEBIMENTO
+    </button>
+  </div>
+
+  <!-- ALREADY ORDERED SCREEN -->
+  <div class="already-screen" id="alreadyScreen" style="display:none; width:100%; flex-direction:column; align-items:center; gap:20px;">
+    <div class="dialog-box" style="margin-top:16px;">
+      <p class="dialog-text">
+        Ei, <span>Raissa</span>! Tudo bem? 🦝<br><br>
+        Parece que você já resgatou seu item único por aqui...<br><br>
+        O seu <span>Presente Especial Edição Limitada</span> já está reservado pra você! Fique de olho — a entrega é pessoal. 🌸
+        <span class="cursor-blink"></span>
+      </p>
+    </div>
+    <div class="product-card" style="animation: fadeSlideIn 0.5s 0.2s ease both;">
+      <div class="product-banner" style="background: linear-gradient(135deg, #ccc 0%, #e0e0e0 100%);">
+        <div class="gift-icon" style="filter: grayscale(0.6) drop-shadow(0 4px 8px rgba(0,0,0,0.1)); animation:none;">🎁</div>
+        <div class="product-stars" style="opacity:0.4;">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Presente Especial<br>Edição Limitada</div>
+        <div class="product-price-row">
+          <div class="price-badge" style="background:#ddd; border-color:#aaa; box-shadow:none; color:#888;">✅ Resgatado</div>
+          <div class="stock-badge" style="background:#e0e0e0; border-color:#bbb; color:#999;">📦 0 unid.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="final-screen" id="finalScreen">
+    <div class="final-card">
+      <div class="stars-explosion">🌟✨🌟</div>
+      <div class="final-title">PRESENTE<br>RECEBIDO COM<br>SUCESSO!</div>
+      <div class="final-msg">
+        Obrigado por comprar no <span>MAT Shopping</span>!<br><br>
+        Esperamos que seu presente traga muita alegria. Você merece! 💛
+      </div>
+      <div class="confetti-row">🎊🎉🎊🎉🎊</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">© MAT SHOPPING — Est. hoje por alguém especial</div>
+
+<script>
+  const STORAGE_KEY = 'mat-shopping-pedido';
+
+  // Ao carregar a página, verifica se já pediu
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('shopScreen').style.display = 'none';
+      const already = document.getElementById('alreadyScreen');
+      already.style.display = 'flex';
+      already.style.animation = 'fadeSlideIn 0.5s ease both';
+    }
+  });
+
+  function handleBuy() {
+    document.getElementById('shopScreen').style.display = 'none';
+    const confirm = document.getElementById('confirmScreen');
+    confirm.classList.add('active');
+    if (navigator.vibrate) navigator.vibrate([30, 20, 30]);
+  }
+
+  function handleReceipt() {
+    // Salva no localStorage que o pedido foi feito
+    localStorage.setItem(STORAGE_KEY, 'true');
+    document.getElementById('confirmScreen').classList.remove('active');
+    document.getElementById('confirmScreen').style.display = 'none';
+    const final = document.getElementById('finalScreen');
+    final.classList.add('active');
+    if (navigator.vibrate) navigator.vibrate([50, 30, 50, 30, 100]);
+  }
+</script>
+</body>
+</html>
